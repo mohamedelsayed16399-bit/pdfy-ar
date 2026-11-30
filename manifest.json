@@ -1,0 +1,19 @@
+{
+  "name": "صور لـ PDF - حوّل صورك لملف PDF واحد",
+  "short_name": "صور لـ PDF",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

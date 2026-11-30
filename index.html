@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="description" content="صور لـ PDF - حوّل صورك لملف PDF واحد — مشروع عربي في المتصفح (أداة إنتاجية / خدمة عربية)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>صور لـ PDF - حوّل صورك لملف PDF واحد</title>
 <style>
@@ -46,7 +49,7 @@ f.onchange=()=>{add(f.files);f.value=''};
 function add(fl){for(const x of fl){if(!/^image\//.test(x.type))continue;items.push({file:x,url:URL.createObjectURL(x),rot:0})}render()}
 function render(){const L=$('list');L.innerHTML='';
 items.forEach((it,i)=>{const d=document.createElement('div');d.className='it';
-d.innerHTML='<span class="n">'+(i+1)+'</span><div class="th"><img src="'+it.url+'" style="transform:rotate('+it.rot+'deg)"></div><div class="bt"><button data-a="l">▶</button><button data-a="r">↻</button><button data-a="x">✕</button><button data-a="n">◀</button></div>';
+d.innerHTML='<span class="n">'+(i+1)+'</span><div class="th"><img src="'+it.url+'" alt="" style="transform:rotate('+it.rot+'deg)"></div><div class="bt"><button data-a="l">▶</button><button data-a="r">↻</button><button data-a="x">✕</button><button data-a="n">◀</button></div>';
 d.querySelectorAll('button').forEach(b=>b.onclick=()=>act(i,b.dataset.a));L.appendChild(d)});
 $('go').disabled=!items.length;$('st').textContent=items.length?items.length+' صورة جاهزة':''}
 function act(i,a){if(a=='x'){URL.revokeObjectURL(items[i].url);items.splice(i,1)}
@@ -84,4 +87,18 @@ const blob=build(imgs,$('ps').value,+$('mg').value,$('or').value=='auto',$('pn')
 const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=($('nm').value.trim()||'file')+'.pdf';document.body.appendChild(a);a.click();a.remove();
 st.textContent='تم ✅ حجم الملف '+(blob.size/1048576).toFixed(2)+' ميجا'}catch(e){st.textContent='حصل خطأ، جرّب صور تانية'}
 b.disabled=!items.length}
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+</script>
+<!-- زر تثبيت التطبيق (PWA) -->
+<button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
+<div id="pwa-install-help" hidden>
+  <p><strong>تثبيت يدوي:</strong></p>
+  <ul>
+    <li>أندرويد (Chrome): قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    <li>آيفون (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
+    <li>كمبيوتر (Chrome/Edge): أيقونة التثبيت في شريط العنوان ← «تثبيت».</li>
+  </ul>
+</div>
+<script src="./install.js" defer></script>
+</body></html>
