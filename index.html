@@ -11,7 +11,8 @@
 #drop{border:2px dashed #38bdf8;border-radius:16px;padding:28px;text-align:center;cursor:pointer;background:#1e293b}
 #drop b{font-size:18px}#drop.o{background:#0c4a6e}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
-.it{background:#1e293b;border-radius:12px;padding:6px;text-align:center;position:relative}
+.it{background:#1e293b;border-radius:12px;padding:6px;text-align:center;position:relative;cursor:grab}
+.it.drag{opacity:.35}.it.over{outline:2px solid #38bdf8;outline-offset:2px}
 .it .th{height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b1220;border-radius:8px}
 .it img{max-width:100%;max-height:110px;transition:transform .2s}
 .it .n{position:absolute;top:4px;right:4px;background:#38bdf8;color:#000;border-radius:50%;width:22px;height:22px;font-size:12px;line-height:22px;font-weight:700}
@@ -47,10 +48,17 @@ drop.ondragleave=()=>drop.classList.remove('o');
 drop.ondrop=e=>{e.preventDefault();drop.classList.remove('o');add(e.dataTransfer.files)};
 f.onchange=()=>{add(f.files);f.value=''};
 function add(fl){for(const x of fl){if(!/^image\//.test(x.type))continue;items.push({file:x,url:URL.createObjectURL(x),rot:0})}render()}
+let dragI=-1;
 function render(){const L=$('list');L.innerHTML='';
-items.forEach((it,i)=>{const d=document.createElement('div');d.className='it';
-d.innerHTML='<span class="n">'+(i+1)+'</span><div class="th"><img src="'+it.url+'" alt="" style="transform:rotate('+it.rot+'deg)"></div><div class="bt"><button data-a="l">▶</button><button data-a="r">↻</button><button data-a="x">✕</button><button data-a="n">◀</button></div>';
-d.querySelectorAll('button').forEach(b=>b.onclick=()=>act(i,b.dataset.a));L.appendChild(d)});
+items.forEach((it,i)=>{const d=document.createElement('div');d.className='it';d.draggable=true;d.title='اسحب لترتيب الصفحات';
+d.innerHTML='<span class="n">'+(i+1)+'</span><div class="th"><img src="'+it.url+'" alt="" draggable="false" style="transform:rotate('+it.rot+'deg)"></div><div class="bt"><button data-a="l">▶</button><button data-a="r">↻</button><button data-a="x">✕</button><button data-a="n">◀</button></div>';
+d.querySelectorAll('button').forEach(b=>b.onclick=()=>act(i,b.dataset.a));
+d.ondragstart=e=>{dragI=i;d.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(i))}catch(_){}};
+d.ondragend=()=>{dragI=-1;L.querySelectorAll('.it').forEach(x=>x.classList.remove('drag','over'))};
+d.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect='move';if(dragI>=0&&dragI!==i)d.classList.add('over')};
+d.ondragleave=()=>d.classList.remove('over');
+d.ondrop=e=>{e.preventDefault();if(dragI<0||dragI===i)return;const mv=items.splice(dragI,1)[0];items.splice(i,0,mv);dragI=-1;render()};
+L.appendChild(d)});
 $('go').disabled=!items.length;$('st').textContent=items.length?items.length+' صورة جاهزة':''}
 function act(i,a){if(a=='x'){URL.revokeObjectURL(items[i].url);items.splice(i,1)}
 else if(a=='r')items[i].rot=(items[i].rot+90)%360;
