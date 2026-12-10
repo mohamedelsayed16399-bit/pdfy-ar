@@ -1,80 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-<meta name="description" content="صور لـ PDF - حوّل صورك لملف PDF واحد — مشروع عربي في المتصفح (أداة إنتاجية / خدمة عربية)">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="صور لـ PDF - حوّل صورك لملف PDF واحد، أو صوّر ورقك بالكاميرا وحوّله مستند نضيف. كله على جهازك.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>صور لـ PDF - حوّل صورك لملف PDF واحد</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
-.w{max-width:760px;margin:auto;padding:16px}h1{margin:8px 0 2px;font-size:28px}p.s{margin:0 0 14px;color:#94a3b8}
-#drop{border:2px dashed #38bdf8;border-radius:16px;padding:28px;text-align:center;cursor:pointer;background:#1e293b}
-#drop b{font-size:18px}#drop.o{background:#0c4a6e}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.w{max-width:760px;margin:auto;padding:16px}h1{margin:8px 0 2px;font-size:26px}p.s{margin:0 0 14px;color:#94a3b8;font-size:14px;line-height:1.6}
+#drop{border:2px dashed #38bdf8;border-radius:16px;padding:22px;text-align:center;cursor:pointer;background:#1e293b;min-height:96px;display:flex;flex-direction:column;justify-content:center}
+#drop b{font-size:17px}#drop.o{background:#0c4a6e}
+#cam{margin-top:10px;width:100%;font-size:17px;padding:13px;background:#0ea5e9;color:#04121d;font-weight:700;border-radius:12px;min-height:48px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:14px 0}
 .it{background:#1e293b;border-radius:12px;padding:6px;text-align:center;position:relative;cursor:grab}
 .it.drag{opacity:.35}.it.over{outline:2px solid #38bdf8;outline-offset:2px}
-.it .th{height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b1220;border-radius:8px}
-.it img{max-width:100%;max-height:110px;transition:transform .2s}
-.it .n{position:absolute;top:4px;right:4px;background:#38bdf8;color:#000;border-radius:50%;width:22px;height:22px;font-size:12px;line-height:22px;font-weight:700}
+.it .th{height:100px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b1220;border-radius:8px}
+.it img{max-width:100%;max-height:100px;transition:transform .2s}
+.it .n{position:absolute;top:4px;right:4px;background:#38bdf8;color:#000;border-radius:50%;width:24px;height:24px;font-size:12px;line-height:24px;font-weight:700}
 .bt{display:flex;gap:4px;justify-content:center;margin-top:5px}
-button,select{font:inherit;border:0;border-radius:8px;padding:6px 10px;background:#334155;color:#fff;cursor:pointer}
-.bt button{padding:4px 8px}
+.bt button{padding:8px 10px;min-width:44px;min-height:40px;font-size:15px}
+button,select{font:inherit;border:0;border-radius:8px;padding:8px 12px;background:#334155;color:#fff;cursor:pointer;min-height:44px}
+select{background:#0b1220;border:1px solid #334155}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#1e293b;border-radius:12px;padding:12px;margin-bottom:10px}
-.row label{display:flex;gap:6px;align-items:center;font-size:14px}
-#go{width:100%;font-size:20px;padding:14px;background:#22c55e;color:#04210f;font-weight:700;border-radius:12px}
-#go:disabled{opacity:.4}#st{text-align:center;margin:10px;color:#94a3b8;min-height:22px}
+.row label{display:flex;gap:6px;align-items:center;font-size:14px;flex-wrap:wrap}
+.row input[type=checkbox]{width:22px;height:22px}
+.row input[type=text]{background:#0b1220;border:1px solid #334155;color:#fff;border-radius:8px;padding:9px;font:inherit;width:100%;min-height:44px}
+#tools{display:flex;gap:8px;margin-bottom:10px}
+#tools button{flex:1;background:#1e293b;border:1px solid #334155;font-size:14px}
+#sum{text-align:center;color:#94a3b8;font-size:13px;margin:6px 0 10px;min-height:18px}
+#go{width:100%;font-size:20px;padding:15px;background:#22c55e;color:#04210f;font-weight:700;border-radius:12px;min-height:56px}
+#go:disabled{opacity:.4}
+#pb{height:8px;background:#1e293b;border-radius:99px;overflow:hidden;margin:10px 0;display:none}
+#pb i{display:block;height:100%;width:0;background:#38bdf8;transition:width .2s}
+#st{text-align:center;margin:10px;color:#94a3b8;min-height:22px;font-size:14px;line-height:1.5}
 footer{text-align:center;color:#64748b;font-size:12px;margin:18px 0}
-</style><style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
-button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}
-</style><style id="tap44-sim2">/* sim-fix round 2 batch C: tap targets >=44px (checkbox/range 32px) */button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}input,select{min-height:44px}input[type="checkbox"],input[type="radio"]{min-width:32px;min-height:32px}input[type="range"]{min-height:32px}input[type="hidden"]{min-height:0;min-width:0}</style><style>/* sim-fix3: 200% zoom / narrow viewport overflow */.row label{min-width:0;flex-wrap:wrap}.row label select{min-width:0;max-width:100%}</style></head><body><div class="w">
-<h1>📄 صور لـ PDF</h1><p class="s">اجمع صورك (مستندات، بطاقات، ورق مذاكرة) في ملف PDF واحد. كله على جهازك، مفيش حاجة بتترفع لأي مكان.</p>
-<div id="drop"><b>اضغط لاختيار الصور أو اسحبها هنا</b><br><small>JPG / PNG / WebP / كاميرا الموبايل</small></div>
+</style>
+</head><body><div class="w">
+<h1>📄 صور لـ PDF</h1><p class="s">اجمع صورك (مستندات، بطاقات، ورق مذاكرة) في ملف PDF واحد — أو صوّر الورق بالكاميرا وخليه مستند نضيف. كله على جهازك، مفيش حاجة بتترفع لأي مكان.</p>
+<div id="drop"><b>اضغط لاختيار الصور أو اسحبها هنا</b><br><small>JPG / PNG / WebP</small></div>
 <input id="f" type="file" accept="image/*" multiple hidden>
+<button id="cam">📷 صوّر ورقة بالكاميرا</button>
+<input id="cf" type="file" accept="image/*" capture="environment" hidden>
 <div id="list"></div>
+<div id="sum"></div>
+<div id="tools"><button id="rev">⇄ اعكس الترتيب</button><button id="clr">🗑 امسح الكل</button></div>
 <div class="row">
 <label>مقاس الصفحة <select id="ps"><option value="a4">A4</option><option value="fit">على قد الصورة</option><option value="letter">Letter</option></select></label>
 <label>الهامش <select id="mg"><option value="0">بدون</option><option value="20" selected>صغير</option><option value="40">كبير</option></select></label>
 <label>الجودة <select id="q"><option value=".95">عالية</option><option value=".8" selected>متوسطة (حجم أصغر)</option><option value=".6">منخفضة</option></select></label>
 <label>اتجاه الصفحة <select id="or"><option value="auto" selected>تلقائي حسب الصورة</option><option value="p">طولي</option></select></label>
 <label><input type="checkbox" id="pn"> رقّم الصفحات</label>
-<label>اسم الملف <input id="nm" value="مستنداتي" style="width:120px;padding:6px;border-radius:8px;border:0"></label>
+<label><input type="checkbox" id="sc"> وضع المستند (أبيض وأسود نضيف)</label>
+<label style="flex:1;min-width:100%">اسم الملف <input type="text" id="nm" value="مستنداتي" placeholder="اسم الملف"></label>
 </div>
-<button id="go" disabled>إنشاء PDF</button><div id="st"></div>
+<div id="pb"><i></i></div>
+<button id="go" disabled>إنشاء PDF</button><div id="st" role="status"></div>
 <footer>صور لـ PDF · مجاني · شغال بدون إنترنت بعد التحميل</footer></div>
 <script>
 const $=id=>document.getElementById(id);let items=[];
+/* حفظ الإعدادات على الجهاز */
+const SETKEY='pdfy_set_v1';
+function loadSet(){try{const s=JSON.parse(localStorage.getItem(SETKEY)||'{}');
+ if(s.ps)$('ps').value=s.ps;if(s.mg)$('mg').value=s.mg;if(s.q)$('q').value=s.q;if(s.or)$('or').value=s.or;
+ if(typeof s.pn==='boolean')$('pn').checked=s.pn;if(typeof s.sc==='boolean')$('sc').checked=s.sc;if(s.nm)$('nm').value=s.nm}catch(e){}}
+function saveSet(){try{localStorage.setItem(SETKEY,JSON.stringify({ps:$('ps').value,mg:$('mg').value,q:$('q').value,or:$('or').value,pn:$('pn').checked,sc:$('sc').checked,nm:$('nm').value}))}catch(e){}}
+['ps','mg','q','or','pn','sc','nm'].forEach(id=>{$(id).addEventListener('change',saveSet);$(id).addEventListener('input',saveSet)});
+loadSet();
+
 const drop=$('drop'),f=$('f');
 drop.onclick=()=>f.click();
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('o')};
 drop.ondragleave=()=>drop.classList.remove('o');
 drop.ondrop=e=>{e.preventDefault();drop.classList.remove('o');add(e.dataTransfer.files)};
 f.onchange=()=>{add(f.files);f.value=''};
-function add(fl){for(const x of fl){if(!/^image\//.test(x.type))continue;items.push({file:x,url:URL.createObjectURL(x),rot:0})}render()}
+$('cam').onclick=()=>$('cf').click();
+$('cf').onchange=()=>{add($('cf').files);$('cf').value=''};
+function add(fl){let bad=0;for(const x of fl){if(!/^image\//.test(x.type)){bad++;continue}items.push({file:x,url:URL.createObjectURL(x),rot:0})}
+ if(bad)$('st').textContent='اتجاهلنا '+bad+' ملف مش صورة';render()}
 let dragI=-1;
 function render(){const L=$('list');L.innerHTML='';
 items.forEach((it,i)=>{const d=document.createElement('div');d.className='it';d.draggable=true;d.title='اسحب لترتيب الصفحات';
-d.innerHTML='<span class="n">'+(i+1)+'</span><div class="th"><img src="'+it.url+'" alt="" draggable="false" style="transform:rotate('+it.rot+'deg)"></div><div class="bt"><button data-a="l">▶</button><button data-a="r">↻</button><button data-a="x">✕</button><button data-a="n">◀</button></div>';
-d.querySelectorAll('button').forEach(b=>b.onclick=()=>act(i,b.dataset.a));
+d.innerHTML='<span class="n">'+(i+1)+'</span><div class="th"><img src="'+it.url+'" alt="" draggable="false" style="transform:rotate('+it.rot+'deg)"></div><div class="bt"><button data-a="l" aria-label="حرّك لقدام">▶</button><button data-a="r" aria-label="لف ٩٠ درجة">↻</button><button data-a="x" aria-label="امسح">✕</button><button data-a="n" aria-label="حرّك لورا">◀</button></div>';
+d.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();act(i,b.dataset.a)});
 d.ondragstart=e=>{dragI=i;d.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(i))}catch(_){}};
 d.ondragend=()=>{dragI=-1;L.querySelectorAll('.it').forEach(x=>x.classList.remove('drag','over'))};
 d.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect='move';if(dragI>=0&&dragI!==i)d.classList.add('over')};
 d.ondragleave=()=>d.classList.remove('over');
 d.ondrop=e=>{e.preventDefault();if(dragI<0||dragI===i)return;const mv=items.splice(dragI,1)[0];items.splice(i,0,mv);dragI=-1;render()};
 L.appendChild(d)});
-$('go').disabled=!items.length;$('st').textContent=items.length?items.length+' صورة جاهزة':''}
+$('go').disabled=!items.length;
+const tot=items.reduce((s,x)=>s+x.file.size,0);
+$('sum').textContent=items.length?(items.length+' صورة · الحجم الأصلي حوالي '+(tot/1048576).toFixed(1)+' ميجا'):'لسه مفيش صور';
+$('st').textContent=''}
 function act(i,a){if(a=='x'){URL.revokeObjectURL(items[i].url);items.splice(i,1)}
 else if(a=='r')items[i].rot=(items[i].rot+90)%360;
 else if(a=='l'&&i>0)[items[i-1],items[i]]=[items[i],items[i-1]];
 else if(a=='n'&&i<items.length-1)[items[i+1],items[i]]=[items[i],items[i+1]];
 render()}
+$('rev').onclick=()=>{items.reverse();render()};
+$('clr').onclick=()=>{if(!items.length)return;if(!confirm('تمسح كل الصور؟'))return;items.forEach(x=>URL.revokeObjectURL(x.url));items=[];render();$('pb').style.display='none'};
 function load(u){return new Promise((r,j)=>{const m=new Image();m.onload=()=>r(m);m.onerror=j;m.src=u})}
-async function jpeg(it,q){const m=await load(it.url);const sw=it.rot%180?m.naturalHeight:m.naturalWidth,sh=it.rot%180?m.naturalWidth:m.naturalHeight;
+async function jpeg(it,q,scan){const m=await load(it.url);const sw=it.rot%180?m.naturalHeight:m.naturalWidth,sh=it.rot%180?m.naturalWidth:m.naturalHeight;
 const s=Math.min(1,2600/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.round(sw*s);c.height=Math.round(sh*s);
 const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.translate(c.width/2,c.height/2);g.rotate(it.rot*Math.PI/180);
 const dw=m.naturalWidth*s,dh=m.naturalHeight*s;g.drawImage(m,-dw/2,-dh/2,dw,dh);
+if(scan){try{const id=g.getImageData(0,0,c.width,c.height),d=id.data;let mn=255,mx=0;
+for(let i=0;i<d.length;i+=4){const v=(d[i]*0.299+d[i+1]*0.587+d[i+2]*0.114)|0;d[i]=d[i+1]=d[i+2]=v;if(v<mn)mn=v;if(v>mx)mx=v}
+const rng=Math.max(1,mx-mn),lut=new Uint8Array(256);
+for(let v=0;v<256;v++){let nv=(v-mn)*255/rng;nv=(nv-128)*1.35+138;lut[v]=Math.max(0,Math.min(255,nv))}
+for(let i=0;i<d.length;i+=4){const v=lut[d[i]];d[i]=d[i+1]=d[i+2]=v}
+g.putImageData(id,0,0)}catch(e){}}
 const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));return{w:c.width,h:c.height,data:new Uint8Array(await b.arrayBuffer())}}
 function build(imgs,ps,mg,auto,pn){const enc=new TextEncoder();const parts=[];let len=0;const offs=[];
-const push=x=>{if(typeof x=='string')x=enc.encode(x);parts.push(x);len+=x.length};
+const push=x=>{if(typeof x==='string')x=enc.encode(x);parts.push(x);len+=x.length};
 const obj=(n,fn)=>{offs[n]=len;push(n+' 0 obj\n');fn();push('\nendobj\n')};
 const N=imgs.length;push('%PDF-1.4\n%\xe2\xe3\n');
 obj(1,()=>push('<</Type/Catalog/Pages 2 0 R>>'));
@@ -91,12 +130,18 @@ obj(3+N*3,()=>push('<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>'));const tot
 for(let n=1;n<total;n++)push(String(offs[n]).padStart(10,'0')+' 00000 n \n');
 push('trailer\n<</Size '+total+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
 return new Blob(parts,{type:'application/pdf'})}
-$('go').onclick=async()=>{const st=$('st'),b=$('go');b.disabled=true;
-try{const imgs=[];for(let i=0;i<items.length;i++){st.textContent='جاري تجهيز الصورة '+(i+1)+' من '+items.length+'...';imgs.push(await jpeg(items[i],+$('q').value));await new Promise(r=>setTimeout(r))}
+$('go').onclick=async()=>{const st=$('st'),b=$('go'),pb=$('pb'),pbi=pb.querySelector('i');b.disabled=true;pb.style.display='block';pbi.style.width='0%';
+try{const imgs=[],scan=$('sc').checked,q=+$('q').value;
+for(let i=0;i<items.length;i++){st.textContent='جاري تجهيز الصورة '+(i+1)+' من '+items.length+'...';imgs.push(await jpeg(items[i],q,scan));
+ pbi.style.width=Math.round((i+1)/items.length*85)+'%';await new Promise(r=>setTimeout(r))}
+st.textContent='جاري تجميع ملف PDF...';
 const blob=build(imgs,$('ps').value,+$('mg').value,$('or').value=='auto',$('pn').checked);window._blob=blob;
-const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=($('nm').value.trim()||'file')+'.pdf';document.body.appendChild(a);a.click();a.remove();
-st.textContent='تم ✅ حجم الملف '+(blob.size/1048576).toFixed(2)+' ميجا'}catch(e){st.textContent='حصل خطأ، جرّب صور تانية'}
+const name=($('nm').value.trim()||'مستنداتي').replace(/[\\/:*?"<>|]/g,'-')+'.pdf';
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+pbi.style.width='100%';st.textContent='تم ✅ '+name+' — '+(blob.size/1048576).toFixed(2)+' ميجا، '+imgs.length+' صفحة'
+}catch(e){st.textContent='حصل خطأ: '+(e&&e.message?e.message:'الصور مش مقروءة')+'. جرّب صور تانية أو صغّرها';pb.style.display='none'}
 b.disabled=!items.length}
+window.T={build:build,jpeg:jpeg,items:()=>items};
 </script><script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
 </script>
