@@ -156,4 +156,14 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').
   </ul>
 </div>
 <script src="./install.js" defer></script>
+<style id="native-dark">
+:root{color-scheme:dark}
+select option{background:#0b1220;color:#fff}
+input[type="checkbox"],input[type="radio"]{accent-color:#38bdf8}
+</style>
+<style id="ctrl-dark">
+input[type="checkbox"]{-webkit-appearance:none;appearance:none;width:24px;height:24px;border:2px solid #475569;border-radius:6px;background:#0f172a;position:relative;flex:0 0 auto}
+input[type="checkbox"]:checked{background:#38bdf8;border-color:#38bdf8}
+input[type="checkbox"]:checked::after{content:"";position:absolute;left:7px;top:2px;width:5px;height:11px;border:solid #0f172a;border-width:0 3px 3px 0;transform:rotate(45deg)}
+</style>
 </body></html>
