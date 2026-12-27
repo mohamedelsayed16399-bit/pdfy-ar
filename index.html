@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="theme-color" content="#0f172a">
 <meta name="description" content="صور لـ PDF - حوّل صورك لملف PDF واحد، أو صوّر ورقك بالكاميرا وحوّله مستند نضيف. كله على جهازك.">
@@ -18,8 +18,8 @@
 .it .th{height:100px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b1220;border-radius:8px}
 .it img{max-width:100%;max-height:100px;transition:transform .2s}
 .it .n{position:absolute;top:4px;right:4px;background:#38bdf8;color:#000;border-radius:50%;width:24px;height:24px;font-size:12px;line-height:24px;font-weight:700}
-.bt{display:flex;gap:4px;justify-content:center;margin-top:5px}
-.bt button{padding:8px 10px;min-width:44px;min-height:40px;font-size:15px}
+.bt{display:flex;gap:4px;justify-content:center;margin-top:5px;flex-wrap:wrap}
+.bt button{padding:8px 2px;flex:1 1 0;min-width:0;min-height:44px;font-size:15px}
 button,select{font:inherit;border:0;border-radius:8px;padding:8px 12px;background:#334155;color:#fff;cursor:pointer;min-height:44px}
 select{background:#0b1220;border:1px solid #334155}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#1e293b;border-radius:12px;padding:12px;margin-bottom:10px}
@@ -36,7 +36,65 @@ select{background:#0b1220;border:1px solid #334155}
 #st{text-align:center;margin:10px;color:#94a3b8;min-height:22px;font-size:14px;line-height:1.5}
 footer{text-align:center;color:#64748b;font-size:12px;margin:18px 0}
 </style>
-</head><body><div class="w">
+<link rel="icon" type="image/png" href="icon-192.png">
+</head><body>
+<!-- playhub-apk-banner:v2 -->
+<style id="playhub-apk-style">
+#playhub-apk-banner{position:relative;z-index:2147483000;display:flex;align-items:stretch;gap:4px;
+ flex:none;width:100%;box-sizing:border-box;margin:0;
+ background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;font-family:system-ui,sans-serif;
+ padding:4px 6px;padding-top:calc(4px + env(safe-area-inset-top,0px));box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#playhub-apk-banner a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:48px;padding:6px 10px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;
+ line-height:1.25;text-align:center;border-radius:10px}
+#playhub-apk-banner a:active{background:rgba(255,255,255,.18)}
+#playhub-apk-banner button{flex:none;width:48px;min-height:48px;border:0;border-radius:10px;
+ background:rgba(255,255,255,.22);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<div id="playhub-apk-banner" dir="rtl" role="region" aria-label="تثبيت التطبيق">
+<a href="https://mohamedelsayed16399-bit.github.io/pdfy-ar/apk/pdfy-ar.apk" download>📲 ثبّت التطبيق على موبايلك (APK)</a>
+<button type="button" aria-label="إخفاء شريط التثبيت">×</button>
+</div>
+<script id="playhub-apk-script">(function(){
+var B=document.getElementById('playhub-apk-banner');if(!B)return;
+function installed(){try{
+ if(sessionStorage.getItem('playhubInstalled')==='1')return true;
+ var cap=window.Capacitor;
+ if(cap&&((cap.isNativePlatform&&cap.isNativePlatform())||cap.Plugins))return true;
+ if(location.protocol==='capacitor:'||location.protocol==='file:')return true;
+ if(document.referrer.indexOf('android-app://')===0){sessionStorage.setItem('playhubInstalled','1');return true;}
+ if(window.matchMedia&&matchMedia('(display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui)').matches)return true;
+ if(navigator.standalone)return true;
+}catch(e){}return false;}
+var shifted=[];
+function unshift(){shifted.forEach(function(el){try{el.style.translate=el.dataset.playhubPrevTranslate||'';delete el.dataset.playhubPrevTranslate;}catch(e){}});shifted=[];}
+function shiftFixed(){
+ var h=B.offsetHeight;if(!h)return;
+ var els=document.querySelectorAll('body *');
+ for(var i=0;i<els.length;i++){var el=els[i];
+  if(el===B||B.contains(el)||el.dataset.playhubPrevTranslate!==undefined)continue;
+  var cs;try{cs=getComputedStyle(el);}catch(e){continue;}
+  if(cs.position!=='fixed')continue;
+  var r=el.getBoundingClientRect();
+  if(r.width===0||r.height===0)continue;
+  if(r.width>=innerWidth*0.92&&r.height>=innerHeight*0.85)continue; /* كانفس/خلفية ملء الشاشة */
+  if(r.top<h&&r.bottom>0){el.dataset.playhubPrevTranslate=el.style.translate||'';
+   el.style.translate='0 '+h+'px';shifted.push(el);}
+ }
+}
+function dismiss(){try{sessionStorage.setItem('playhubApkDismissed','1');}catch(e){}
+ unshift();B.remove();var s=document.getElementById('playhub-apk-style');if(s)s.remove();}
+if(installed()||(function(){try{return sessionStorage.getItem('playhubApkDismissed')==='1';}catch(e){return false;}})()){B.remove();return;}
+B.querySelector('button').addEventListener('click',dismiss);
+try{var r0=B.getBoundingClientRect();
+ if(r0.top>0)B.style.marginTop=(-r0.top)+'px';
+ if(r0.left>0){B.style.marginLeft=(-r0.left)+'px';B.style.marginRight=(-(innerWidth-r0.right))+'px';B.style.width='auto';}
+}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shiftFixed);else shiftFixed();
+setTimeout(shiftFixed,600);setTimeout(shiftFixed,1800);
+})();</script>
+<!-- /playhub-apk-banner:v2 -->
+<div class="w">
 <h1>📄 صور لـ PDF</h1><p class="s">اجمع صورك (مستندات، بطاقات، ورق مذاكرة) في ملف PDF واحد — أو صوّر الورق بالكاميرا وخليه مستند نضيف. كله على جهازك، مفيش حاجة بتترفع لأي مكان.</p>
 <div id="drop"><b>اضغط لاختيار الصور أو اسحبها هنا</b><br><small>JPG / PNG / WebP</small></div>
 <input id="f" type="file" accept="image/*" multiple hidden>
@@ -167,10 +225,4 @@ input[type="checkbox"]:checked{background:#38bdf8;border-color:#38bdf8}
 input[type="checkbox"]:checked::after{content:"";position:absolute;left:7px;top:2px;width:5px;height:11px;border:solid #0f172a;border-width:0 3px 3px 0;transform:rotate(45deg)}
 </style>
 
-<!-- apk-install-btn:v1 -->
-<div id="apkInstallBtn" dir="rtl" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45);font-family:system-ui,sans-serif;max-width:94vw">
-<a href="https://mohamedelsayed16399-bit.github.io/pdfy-ar/apk/pdfy-ar.apk" download style="color:#fff;text-decoration:none;font-weight:800;font-size:16px;white-space:nowrap">📲 ثبّت التطبيق على موبايلك</a>
-<button aria-label="إخفاء" onclick="try{sessionStorage.setItem('apkBtnDismissed','1')}catch(e){};document.getElementById('apkInstallBtn').remove()" style="background:rgba(255,255,255,.25);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;flex:none">×</button>
-</div>
-<script>(function(){try{var n=(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||Capacitor.Plugins))||location.protocol==='capacitor:'||location.protocol==='file:'||document.referrer.indexOf('android-app://')===0;if(n||sessionStorage.getItem('apkBtnDismissed')){var e=document.getElementById('apkInstallBtn');if(e)e.remove();}}catch(e){}})();</script>
 </body></html>

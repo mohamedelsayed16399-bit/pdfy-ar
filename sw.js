@@ -1,5 +1,5 @@
 // service worker لصور لـ PDF — التحديثات توصل للمستخدم على طول، والأوفلاين لسه شغال
-const CACHE = 'pdfy-ar-v11';
+const CACHE = 'pdfy-ar-v11-c222057a';
 const PREFIX = 'pdfy-ar-';
 const CORE = ['./', './index.html', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon.svg', './install.js', './manifest.json'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
